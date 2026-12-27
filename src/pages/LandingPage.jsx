@@ -1,22 +1,19 @@
-"use client"; // Indica que este módulo deve ser tratado como cliente
 
 import { motion } from 'framer-motion';
-import React, { useState } from 'react';
 import { FaFacebook, FaInstagram } from 'react-icons/fa'; // Importando ícones do react-icons
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { usePageMeta } from "../lib/usePageMeta";
 
 const LandingPage = () => {
-  const [isVisible, setIsVisible] = useState(true); 
-  const navigate = useNavigate(); 
-
-  const handleClick = () => {
-    setIsVisible(false); 
-    navigate('/casaLellit');  // Corrigido o caminho da rota
-  };
+  usePageMeta({
+    title: "Casa L'Ellit | Salão de beleza em Nova Campinas, Campinas/SP",
+    description: "Cabelo, maquiagem, unhas e dia da noiva em um espaço exclusivo em Nova Campinas. Agende pelo WhatsApp.",
+    path: "/",
+  });
 
   return (
     <motion.div
-      className={`relative w-full h-screen ${isVisible ? '' : 'hidden'}`}
+      className="relative w-full min-h-[100svh]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
@@ -27,20 +24,25 @@ const LandingPage = () => {
       >
         <div className="flex items-center justify-center w-full h-full bg-black bg-opacity-50">
           <div className="text-center text-white px-6 sm:px-12 md:px-24">
-            {/* Substituindo o título e descrição por uma imagem */}
-            <img 
-              src="logo.png" // Ajuste o caminho da imagem
-              alt="Casa L’Ellit"
-              className="mb-6"
-              style={{ filter: 'invert(1) brightness(2)' }} // Filtro para deixar a imagem mais branca
-            />
-            <button
-              aria-label="Clique para conhecer os serviços"
-              className="btn"
-              onClick={handleClick}
-            >
-              Conheça os serviços
-            </button>
+            <h1>
+              <img
+                src="/logo.png"
+                alt="Casa L’Ellit"
+                className="mx-auto mb-4 w-64 sm:w-80 md:w-96"
+                style={{ filter: "invert(1) brightness(2)" }}
+              />
+            </h1>
+            <p className="mb-8 text-sm sm:text-base uppercase tracking-[0.25em] text-white/85">
+              Salão de beleza em Nova Campinas
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link to="/casalellit" className="btn btn-light inline-flex h-14 w-64 items-center justify-center whitespace-nowrap px-4 text-center">
+                Conheça os serviços
+              </Link>
+              <Link to="/noivas" className="btn btn-light inline-flex h-14 w-64 items-center justify-center whitespace-nowrap px-4 text-center">
+                Dia da noiva
+              </Link>
+            </div>
           </div>
         </div>
       </div>

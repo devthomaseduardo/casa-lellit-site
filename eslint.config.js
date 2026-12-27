@@ -7,6 +7,12 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 export default [
   // Ignora a pasta 'dist' durante a verificação
   { ignores: ['dist'] },
+
+  // Config files run in Node, not in the browser
+  {
+    files: ['*.config.{js,cjs,mjs}', 'config/**/*.{js,cjs}'],
+    languageOptions: { globals: globals.node },
+  },
   
   {
     files: ['**/*.{js,jsx}'],
@@ -35,6 +41,9 @@ export default [
       ...react.configs['jsx-runtime'].rules, // Regras para o JSX Runtime
       ...reactHooks.configs.recommended.rules, // Regras recomendadas para React Hooks
       'react/jsx-no-target-blank': 'off', // Desativa a regra para evitar o uso de _blank
+      'react/prop-types': 'off', // JS project without PropTypes
+      'react/no-unescaped-entities': 'off', // Quotes in Portuguese copy are intentional
+      'no-unused-vars': ['error', { varsIgnorePattern: '^React$' }],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true }, // Permite exportações constantes

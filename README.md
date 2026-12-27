@@ -1,171 +1,81 @@
-# Casa L'Ellit - Site Oficial
+# Casa L'Ellit · Site oficial
 
-## Sumário
+Site do salão de beleza Casa L'Ellit, em Nova Campinas (Campinas, SP). Apresenta os serviços da casa e o dia da noiva, e leva a cliente ao WhatsApp para agendar.
 
-1. [Visão Geral](#visão-geral)
-2. [Configuração do Projeto](#configuração-do-projeto)
-3. [Tecnologias](#tecnologias)
-4. [Estrutura de Diretórios](#estrutura-de-diretórios)
-5. [Scripts Disponíveis](#scripts-disponíveis)
-6. [Dependências](#dependências)
-7. [Desenvolvimento](#desenvolvimento)
-8. [Práticas de Desenvolvimento](#práticas-de-desenvolvimento)
-9. [Deploy](#deploy)
-10. [Licença](#licença)
+Produção: https://www.lellit.com.br
 
-## Visão Geral
+## Páginas
 
-O site da Casa L'Ellit é uma aplicação web moderna desenvolvida para um salão de beleza localizado em Campinas , São Paulo. O objetivo é fornecer informações sobre serviços, facilitar agendamentos e criar uma presença digital forte.
+| Rota | Conteúdo |
+|---|---|
+| `/` | Entrada com os dois caminhos: serviços e dia da noiva |
+| `/casalellit` | Serviços, o espaço, depoimentos, números da casa, Instagram e mapa |
+| `/noivas` | Dia da noiva, galeria de noivas reais, cardápio de serviços e depoimentos |
+| `/agendar` | Página de passagem para o WhatsApp: mostra a mensagem e abre a conversa em 2,5 s |
+| `/politica-privacidade` | Política de privacidade |
 
-## Configuração do Projeto
+## Como rodar
 
-### Pré-requisitos
+Pré-requisito: Node.js 22 ou superior.
 
-- Node.js (v18 ou superior)
-- npm (v9 ou superior)
-
-### Instalação
-
-1. Clone o repositório
-```bash
-git clone https://github.com/seu-usuario/casalellit.git
-cd casalellit
-```
-
-2. Instale as dependências
 ```bash
 npm install
+npm run dev       # servidor local em http://localhost:5173
 ```
 
-## Tecnologias
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Gera a versão de produção em `dist/` |
+| `npm run preview` | Abre localmente a versão gerada pelo build |
+| `npm run lint` | Verifica o código com ESLint |
+| `npm test` | Confere se todo link de WhatsApp usa o número oficial do salão |
 
-- **Frontend**: React 18
-- **Estilização**: Tailwind CSS
-- **Roteamento**: React Router
-- **Animações**: Framer Motion
-- **Build**: Vite
-- **Tipagem**: TypeScript (configurado)
-
-## Estrutura de Diretórios
+## Estrutura
 
 ```
-casalellit/
-├── public/                   # Arquivos públicos
-├── src/
-│   ├── components/           # Componentes React reutilizáveis
-│   ├── pages/                # Páginas da aplicação
-│   ├── assets/               # Recursos estáticos
-│   ├── styles/               # Arquivos de estilo
-│   ├── utils/                # Utilitários e helpers
-│   ├── context/              # Contextos do React
-│   └── routes/               # Configuração de rotas
-├── vite.config.js            # Configuração do Vite
-├── tailwind.config.js        # Configuração do Tailwind
-└── package.json              # Configurações e dependências
+public/                 Imagens (webp), logo, robots.txt e sitemap.xml
+scripts/
+  check-whatsapp.mjs    Teste do número de WhatsApp (roda no CI)
+src/
+  pages/                Uma página por rota
+  components/
+    casa/               Seções da página /casalellit
+    noivas/             Seções da página /noivas
+    layout/             Menu e rodapé
+    shared/             Peças usadas nas duas páginas (botão flutuante, carrossel de depoimentos, imagem com skeleton, cookies)
+  lib/
+    whatsapp.js         Número oficial, mensagens e link para /agendar
+    hours.js            Horário de funcionamento e "aberto agora"
+    carousel.js         Configuração padrão dos carrosséis (passagem automática)
+    usePageMeta.js      Título, descrição e tags sociais de cada página
+  styles/index.css      Cores, tipografia e componentes visuais (botões, cards)
 ```
 
-## Scripts Disponíveis
+## Como alterar o que mais muda
 
-- `npm run dev`: Inicia o servidor de desenvolvimento
-- `npm run build`: Compila o projeto para produção
-- `npm run preview`: Pré-visualiza a build de produção
-- `npm run lint`: Executa o linter
+- **Número do WhatsApp:** só em `src/lib/whatsapp.js`. O `npm test` falha se algum link usar outro número.
+- **Horário de funcionamento:** `src/lib/hours.js`. O mapa e o botão flutuante usam o mesmo horário.
+- **Botões de agendamento:** use `agendarPath("mensagem")` de `src/lib/whatsapp.js` com um `Link`. Assim o clique passa por `/agendar`, que mostra a mensagem antes de abrir o WhatsApp.
+- **Fotos:** coloque em `public/` em formato webp, com no máximo 1920 px de largura.
 
-## Dependências Principais
+## Padrão visual
 
-### Frontend
-- React
-- React Router
-- Framer Motion
-- Tailwind CSS
-- Lucide React (ícones)
-
-### Utilitários
-- Animate.css
-- React Helmet
-- EmailJS
-- Keen Slider
-
-### Formulários e Interação
-- Formspree
-- React Cookie Consent
-
-## Desenvolvimento
-
-### Convenções
-
-- Utilize componentes funcionais
-- Use hooks do React
-- Implemente lazy loading
-- Siga princípios de acessibilidade
-- Mantenha componentes pequenos e reutilizáveis
-
-### Boas Práticas
-
-- Commits semânticos
-- Documentação de código
-- Testes unitários
-- Revisão de código por pull requests
+- Títulos em EB Garamond, textos em Poppins.
+- Classes de texto prontas em `index.css`: `eyebrow` (subtítulo pequeno), `section-title`, `section-lead`, e `on-photo` para seções com foto de fundo.
+- Botões: `btn-primary`, `btn-cream`, `btn-outline`. Cards: `card`.
+- Cores: título `#3a2e22`, texto `#6b5a50`, destaque `#a07f6e`, hover `#a86d60`.
 
 ## Deploy
 
-### Plataformas Recomendadas
-- Vercel
-- Netlify
-- GitHub Pages
+A Vercel publica automaticamente cada merge na `main` em lellit.com.br. Pull requests ganham um link de prévia. O `vercel.json` envia todas as rotas para o `index.html`.
 
-### Passos de Deploy
-1. Construa o projeto
-```bash
-npm run build
-```
+O CI (`.github/workflows/ci.yml`) roda lint, teste e build em cada push e pull request.
 
-2. Faça o deploy do diretório `dist`
+## Fluxo de trabalho
 
-## Configurações de Ambiente
+1. Crie uma branch a partir da `main`.
+2. Rode `npm run lint`, `npm test` e `npm run build` antes de abrir o PR.
+3. Abra o PR e confira a prévia da Vercel antes do merge.
 
-Crie um arquivo `.env` na raiz com as seguintes variáveis:
-
-```
-VITE_API_URL=
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-VITE_EMAILJS_USER_ID=
-```
-
-## Performance e SEO
-
-- Otimização de imagens
-- Lazy loading
-- Meta tags dinâmicas
-- Estrutura semântica HTML5
-
-## Acessibilidade
-
-- Suporte a leitores de tela
-- Navegação por teclado
-- Cores com contraste adequado
-- Atributos ARIA
-
-## Licença
-
-Projeto licenciado sob MIT License.
-
-### Termos Adicionais
-
-- Manter identidade visual da Casa L'Ellit
-- Não modificar marca ou logotipo
-- Reconhecer direitos de propriedade intelectual
-
----
-
-## Contribuição
-
-1. Faça um fork do projeto
-2. Crie uma branch (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
-
-
-Desenvolvido com ❤️ por [Thomas Eduardo ]
+Desenvolvido por Thomas Eduardo.

@@ -8,11 +8,14 @@ const config = withMT({
   content: [
     "./index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
-    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   // Configurações do tema
  theme: {
   extend: {
+    fontFamily: {
+      heading: ['"EB Garamond"', 'Georgia', 'serif'],
+      custom: ['Poppins', 'system-ui', 'sans-serif'],
+    },
     colors: {
       'lado-oeste': {
           '50': '#fffbec',
