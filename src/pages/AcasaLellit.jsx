@@ -1,24 +1,28 @@
-"use client"; // Indica que este módulo deve ser tratado como cliente
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import Navbar from "../components/HeaderFooter/Navbar";
-import SectionCta from "../components/AcasaLellit/SectionCta";
-import GalleryWithMap from "../components/AcasaLellit/GalleryWithMap";
-import Footer from "../components/HeaderFooter/Footer";
-import ImageCarousel from "../components/AcasaLellit/ImageCarousel";
-import SectionServices from "../components/AcasaLellit/SectionServices";
-import Statistics from "../components/AcasaLellit/Statistics";
-import MarqueeSection from "../components/AcasaLellit/MarqueeSection";
-import TestimonialsSection from "../components/AcasaLellit/TestimonialsSection";
-import GallerySection from "../components/AcasaLellit/GallerySection";
-import WhatsApp from "../components/Buttons/FloatingWhatsApp";
-import CookieConsent from "../components/Ferramentas/CookieConsent";
-import CTASobrenos from "../components/AcasaLellit/CTASobrenos";
-import InstagramFeed from "../components/AcasaLellit/InstagramFeed";
+import Navbar from "../components/layout/Navbar";
+import SectionCta from "../components/casa/SectionCta";
+import GalleryWithMap from "../components/casa/GalleryWithMap";
+import Footer from "../components/layout/Footer";
+import ImageCarousel from "../components/casa/ImageCarousel";
+import SectionServices from "../components/casa/SectionServices";
+import Statistics from "../components/casa/Statistics";
+import MarqueeSection from "../components/casa/MarqueeSection";
+import TestimonialsSection from "../components/casa/TestimonialsSection";
+import GallerySection from "../components/casa/GallerySection";
+import WhatsApp from "../components/shared/FloatingWhatsApp";
+import CookieConsent from "../components/shared/CookieConsent";
+import CTASobrenos from "../components/casa/CTASobrenos";
+import InstagramFeed from "../components/casa/InstagramFeed";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const Home = () => {
-  const [loading, setLoading] = useState(true); // Estado de carregamento
+  usePageMeta({
+    title: "Serviços de beleza em Campinas | Casa L'Ellit",
+    description: "Cortes, coloração e mechas, penteados, maquiagem e unhas com equipe especializada em Nova Campinas. Agende seu horário pelo WhatsApp.",
+    path: "/casalellit",
+  });
 
   const servicesItems = [
     "Transformação Capilar - Beleza que reflete sua essência",
@@ -27,15 +31,6 @@ const Home = () => {
     "Pacotes para Noivas - Momentos inesquecíveis",
     "Maquiagem Profissional - Beleza e confiança",
     "Manicure e Pedicure - Cuidados para suas mãos e pés",
-  ];
-
-  const spaceItems = [
-    "Ambiente Aconchegante - Relaxe em um espaço pensado para você",
-    "Decoração Sofisticada - Estilo que encanta",
-    "Atendimento Personalizado - Experiência única",
-    "Tecnologia de Ponta - Equipamentos modernos",
-    "Localização Privilegiada - Acesso fácil e estacionamento",
-    "Ambiente Luxuoso - Cada detalhe conta",
   ];
 
   const momentsItems = [
@@ -56,31 +51,8 @@ const Home = () => {
     "‘Tudo perfeito, sem palavras!’ – Camila",
   ];
 
-  // Função para simular carregamento do conteúdo
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 9000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <>
-      {loading ? (
-        <div
-          className="fixed inset-0 flex items-center justify-center bg-white z-50"
-          style={{
-            backgroundImage: `url('/placeholder-image.webp')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="text-center mt-40">
-            <div className="loader">Carregando...</div> {/* Aqui você pode colocar um spinner ou animação */}
-          </div>
-        </div>
-      ) : (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -107,7 +79,6 @@ const Home = () => {
           </div>
           <Footer />
         </motion.div>
-      )}
     </>
   );
 };
