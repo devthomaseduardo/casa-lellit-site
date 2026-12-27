@@ -748,8 +748,8 @@ video::-webkit-media-controls {
 
 /* Redirect page progress bar */
 .agendar-progress {
-  animation: agendar-progress linear forwards;
-  transform-origin: left;
+  animation: agendar-progress cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  transform-origin: center;
 }
 
 @keyframes agendar-progress {
@@ -763,7 +763,7 @@ video::-webkit-media-controls {
 
 /* Redirect page: slow zoom on the photo and card entrance */
 .agendar-bg {
-  animation: agendar-zoom 18s ease-out both;
+  animation: agendar-zoom 24s ease-out both;
 }
 
 @keyframes agendar-zoom {
@@ -775,13 +775,26 @@ video::-webkit-media-controls {
   }
 }
 
-.agendar-card {
-  animation: wa-pop 0.6s ease-out both;
+/* Each block of the panel rises in turn, slowly */
+.agendar-rise {
+  animation: agendar-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes agendar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .agendar-bg,
-  .agendar-card {
+  .agendar-rise,
+  .agendar-progress {
     animation: none;
   }
 }
