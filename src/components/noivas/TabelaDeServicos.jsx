@@ -43,7 +43,6 @@ const TabelaDeServicos = () => {
 
   const mensagem = (servico) => `Olá! Vim pelo site e gostaria de agendar ${servico}. Quais horários vocês têm?`;
 
-  const lista = servicos[ativa];
 
   return (
     <section id="tabela-servicos" className="bg-[#f6eee3] py-24 sm:py-32">
@@ -72,7 +71,7 @@ const TabelaDeServicos = () => {
                   role="tab"
                   id={`tab-${categoria}`}
                   aria-selected={selecionada}
-                  aria-controls="painel-servicos"
+                  aria-controls={`painel-${categoria}`}
                   onClick={() => setAtiva(categoria)}
                   className={`flex shrink-0 items-center justify-between gap-6 rounded-full px-5 py-3 text-left text-sm tracking-wide transition-colors duration-300 lg:rounded-none lg:border-l-2 lg:px-6 lg:py-4 ${
                     selecionada
@@ -88,28 +87,35 @@ const TabelaDeServicos = () => {
           </div>
 
           {/* Serviços da categoria escolhida */}
-          <div
-            id="painel-servicos"
-            role="tabpanel"
-            aria-labelledby={`tab-${ativa}`}
-            key={ativa}
-            className="wa-pop self-start"
-          >
-            <ul className="grid border-t border-[#5b3e36]/15 sm:grid-cols-2 sm:gap-x-10">
-              {lista.map((servico) => (
-                <li key={servico}>
-                  <Link
-                    to={agendarPath(mensagem(servico))}
-                    className="group flex min-h-[64px] items-center justify-between gap-4 border-b border-[#5b3e36]/15 px-1 font-heading text-xl text-[#3a2e22] transition-colors duration-300 hover:border-[#a86d60] hover:text-[#a86d60]"
-                  >
-                    {servico}
-                    <span className="flex items-center gap-1 font-sans text-xs tracking-wide text-[#a07f6e] opacity-100 transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-                      Agendar <span aria-hidden="true">→</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Todas as categorias ficam no HTML para o Google; só a ativa aparece */}
+          <div>
+            {Object.entries(servicos).map(([categoria, lista]) => (
+              <div
+                key={categoria}
+                id={`painel-${categoria}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${categoria}`}
+                hidden={categoria !== ativa}
+                className="wa-pop"
+              >
+                <h3 className="sr-only">{titulos[categoria]}</h3>
+                <ul className="grid border-t border-[#5b3e36]/15 sm:grid-cols-2 sm:gap-x-10">
+                  {lista.map((servico) => (
+                    <li key={servico}>
+                      <Link
+                        to={agendarPath(mensagem(servico))}
+                        className="group flex min-h-[64px] items-center justify-between gap-4 border-b border-[#5b3e36]/15 px-1 font-heading text-xl text-[#3a2e22] transition-colors duration-300 hover:border-[#a86d60] hover:text-[#a86d60]"
+                      >
+                        {servico}
+                        <span className="flex items-center gap-1 font-sans text-xs tracking-wide text-[#a07f6e] opacity-100 transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+                          Agendar <span aria-hidden="true">→</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
